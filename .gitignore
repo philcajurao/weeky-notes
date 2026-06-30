@@ -1,0 +1,22 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio cache/options
+.vs/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# Rider/IntelliJ/VS Code
+.idea/
+.vscode/
+
+# Publish outputs
+publish/
+
+# Log files
+*.log

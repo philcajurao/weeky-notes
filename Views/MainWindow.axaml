@@ -1,0 +1,552 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:weeky_notes.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="weeky_notes.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="weeky-notes"
+        Icon="/Assets/app-logo.png"
+        MinWidth="700" MinHeight="450"
+        Width="950"  Height="620"
+        Background="{DynamicResource AppBackground}"
+        TransparencyLevelHint="None"
+        ExtendClientAreaToDecorationsHint="False">
+
+    <!-- ════════════════════════════════════════════════════════════
+         Design-time DataContext (IDE previewer only)
+         ════════════════════════════════════════════════════════════ -->
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <!-- ════════════════════════════════════════════════════════════
+         Window-scoped resources (Colors, Styles, Themes)
+         ════════════════════════════════════════════════════════════ -->
+    <Window.Resources>
+        <!-- Curated Sleek Black & Zinc Grey premium dark mode color palette -->
+        <Color x:Key="ColourBackground">#0B0B0C</Color>          <!-- Minimal Sleek Black (App canvas) -->
+        <Color x:Key="ColourSidebar">#18181B</Color>             <!-- Dark Charcoal Grey (Sidebar panel) -->
+        <Color x:Key="ColourBorder">#27272A</Color>              <!-- Dark border/divider line -->
+        <Color x:Key="ColourText">#F4F4F5</Color>                <!-- Off-white primary text -->
+        <Color x:Key="ColourSubtle">#71717A</Color>              <!-- Muted slate-gray labels -->
+        <Color x:Key="ColourAccent">#D4D4D8</Color>              <!-- Sleek silver-gray Accent -->
+        <Color x:Key="ColourActiveTab">#27272A</Color>           <!-- Active dark grey tab selection -->
+        <Color x:Key="ColourHoverTab">#202023</Color>            <!-- Hover state -->
+        <Color x:Key="ColourStatusBar">#18181B</Color>           <!-- Sidebar-matching status bar -->
+        <Color x:Key="ColourSummaryPanel">#0E0E10</Color>        <!-- Dark report canvas -->
+        <Color x:Key="ColourSummaryButton">#27272A</Color>       <!-- Zinc summary tab background -->
+        <Color x:Key="ColourSummaryButtonHover">#2C2C30</Color>  <!-- Hover -->
+        <Color x:Key="ColourCopyButton">#27272A</Color>          <!-- Dark copy button -->
+        <Color x:Key="ColourCopyButtonHover">#3F3F46</Color>      <!-- Hover copy button -->
+
+        <SolidColorBrush x:Key="AppBackground"          Color="{StaticResource ColourBackground}" />
+        <SolidColorBrush x:Key="SidebarBackground"      Color="{StaticResource ColourSidebar}" />
+        <SolidColorBrush x:Key="BorderBrush"            Color="{StaticResource ColourBorder}" />
+        <SolidColorBrush x:Key="TextBrush"              Color="{StaticResource ColourText}" />
+        <SolidColorBrush x:Key="SubtleBrush"            Color="{StaticResource ColourSubtle}" />
+        <SolidColorBrush x:Key="AccentBrush"            Color="{StaticResource ColourAccent}" />
+        <SolidColorBrush x:Key="ActiveTabBrush"         Color="{StaticResource ColourActiveTab}" />
+        <SolidColorBrush x:Key="HoverTabBrush"          Color="{StaticResource ColourHoverTab}" />
+        <SolidColorBrush x:Key="StatusBarBrush"         Color="{StaticResource StatusBarBrush}" />
+        <SolidColorBrush x:Key="SummaryPanelBrush"      Color="{StaticResource ColourSummaryPanel}" />
+        <SolidColorBrush x:Key="SummaryButtonBrush"     Color="{StaticResource ColourSummaryButton}" />
+        <SolidColorBrush x:Key="SummaryButtonHoverBrush" Color="{StaticResource ColourSummaryButtonHover}" />
+        <SolidColorBrush x:Key="CopyButtonBrush"        Color="{StaticResource ColourCopyButton}" />
+        <SolidColorBrush x:Key="CopyButtonHoverBrush"   Color="{StaticResource ColourCopyButtonHover}" />
+
+        <!-- Modern Premium Sidebar Tab Button Theme (Notion-like) -->
+        <ControlTheme x:Key="DayTabButton" TargetType="Button">
+            <Setter Property="Background"        Value="Transparent" />
+            <Setter Property="Foreground"        Value="{StaticResource SubtleBrush}" />
+            <Setter Property="BorderThickness"   Value="0" />
+            <Setter Property="Padding"           Value="12,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+            <Setter Property="Cursor"            Value="Hand" />
+            <Setter Property="FontSize"          Value="13.5" />
+            <Setter Property="FontWeight"        Value="Medium" />
+            <Setter Property="FontFamily"        Value="Inter, Segoe UI, sans-serif" />
+            <Setter Property="CornerRadius"      Value="6" />
+            <Setter Property="Margin"            Value="8,2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontFamily="{TemplateBinding FontFamily}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            
+            <Style Selector="^:pointerover /template/ Border#ButtonBorder">
+                <Setter Property="Background" Value="{StaticResource HoverTabBrush}" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            </Style>
+            
+            <!-- When the background is slate 700 (Active tab in ViewModel), render text prominently and add shadow/border -->
+            <Style Selector="^[Background=#27272A]">
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style Selector="^[Background=#27272A] /template/ Border#ButtonBorder">
+                <Setter Property="BoxShadow" Value="0 1 3 0 #1A000000" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            </Style>
+        </ControlTheme>
+
+        <!-- Modern Premium Summary Tab Button Theme -->
+        <ControlTheme x:Key="SummaryTabButton" TargetType="Button">
+            <Setter Property="Background"        Value="Transparent" />
+            <Setter Property="Foreground"        Value="{StaticResource SubtleBrush}" />
+            <Setter Property="BorderThickness"   Value="0" />
+            <Setter Property="Padding"           Value="12,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment"   Value="Center" />
+            <Setter Property="Cursor"            Value="Hand" />
+            <Setter Property="FontSize"          Value="13.5" />
+            <Setter Property="FontWeight"        Value="Medium" />
+            <Setter Property="FontFamily"        Value="Inter, Segoe UI, sans-serif" />
+            <Setter Property="CornerRadius"      Value="6" />
+            <Setter Property="Margin"            Value="8,2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontFamily="{TemplateBinding FontFamily}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^:pointerover /template/ Border#ButtonBorder">
+                <Setter Property="Background" Value="{StaticResource SummaryButtonHoverBrush}" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+            </Style>
+
+            <!-- Active report style state -->
+            <Style Selector="^[Background=#27272A]">
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style Selector="^[Background=#27272A] /template/ Border#ButtonBorder">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+                <Setter Property="BoxShadow" Value="0 1 3 0 #1A000000" />
+            </Style>
+        </ControlTheme>
+
+        <!-- Modern Premium Rounded Copy Button Theme -->
+        <ControlTheme x:Key="CopyButton" TargetType="Button">
+            <Setter Property="Background"      Value="{StaticResource CopyButtonBrush}" />
+            <Setter Property="Foreground"      Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding"         Value="16,8" />
+            <Setter Property="FontSize"        Value="13" />
+            <Setter Property="FontWeight"      Value="SemiBold" />
+            <Setter Property="FontFamily"      Value="Inter, Segoe UI, sans-serif" />
+            <Setter Property="Cursor"          Value="Hand" />
+            <Setter Property="CornerRadius"    Value="6" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          FontFamily="{TemplateBinding FontFamily}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#Root">
+                <Setter Property="Background" Value="{StaticResource CopyButtonHoverBrush}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#Root">
+                <Setter Property="Background" Value="#3730A3" /> <!-- Darker indigo -->
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+
+    <!-- ════════════════════════════════════════════════════════════
+         Root Layout: MenuBar | Main Content | StatusBar
+         ════════════════════════════════════════════════════════════ -->
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ── Row 0 · Menu Bar ──────────────────────────────────── -->
+        <Menu Grid.Row="0"
+              x:Name="MainMenu"
+              FontFamily="Inter, Segoe UI, sans-serif"
+              FontSize="13.5"
+              Background="{StaticResource SidebarBackground}"
+              Padding="4,0">
+
+            <MenuItem Header="_File">
+                <MenuItem Header="_Exit"
+                          x:Name="MenuExit"
+                          Command="{Binding ExitCommand}"
+                          InputGesture="Alt+F4" />
+            </MenuItem>
+
+            <MenuItem Header="_Actions">
+                <MenuItem Header="_Clear Current Day"
+                          x:Name="MenuClearDay"
+                          Command="{Binding ClearCurrentDayCommand}" />
+                <Separator />
+                <MenuItem Header="_Generate weeky-notes Summary"
+                          x:Name="MenuSummary"
+                          Command="{Binding GenerateWeeklyReportCommand}"
+                          InputGesture="Ctrl+Shift+S" />
+            </MenuItem>
+
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About weeky-notes"
+                          x:Name="MenuAbout"
+                          Command="{Binding AboutCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <Border Grid.Row="0"
+                Height="1"
+                VerticalAlignment="Bottom"
+                Background="{StaticResource BorderBrush}" />
+
+        <!-- ── Row 1 · Main Body (Sidebar + Content Canvas) ─────── -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="200,Auto,*">
+
+            <!-- ── Column 0 · Sidebar Navigation ─────────────────── -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource SidebarBackground}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top"
+                                Orientation="Vertical"
+                                Spacing="2"
+                                Margin="0,12,0,0">
+
+                        <!-- Sidebar Brand Header with Logo -->
+                        <StackPanel Orientation="Horizontal" Margin="20,4,20,16" Spacing="10">
+                            <Path Data="M 50,16 L 80,33 L 50,50 L 20,33 Z M 20,33 L 20,67 L 50,84 L 80,67 L 80,33 M 50,50 L 50,84"
+                                  Stroke="#F48C42"
+                                  StrokeThickness="4"
+                                  StrokeJoin="Round"
+                                  StrokeLineCap="Round"
+                                  Width="18" Height="18"
+                                  Stretch="Uniform"
+                                  VerticalAlignment="Center" />
+                            <TextBlock Text="weeky-notes" 
+                                       FontWeight="Bold" 
+                                       FontSize="14.5" 
+                                       Foreground="{StaticResource TextBrush}" 
+                                       VerticalAlignment="Center"
+                                       FontFamily="Inter, Segoe UI, sans-serif" />
+                        </StackPanel>
+
+                        <!-- Sidebar Heading: Week -->
+                        <TextBlock Text="WEEK"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   LetterSpacing="1.5"
+                                   Foreground="{StaticResource SubtleBrush}"
+                                   Margin="20,0,0,10"
+                                   FontFamily="Inter, Segoe UI, sans-serif" />
+
+                        <Button x:Name="BtnMonday"
+                                Theme="{StaticResource DayTabButton}"
+                                Content="Monday"
+                                Command="{Binding SelectDayCommand}"
+                                CommandParameter="Monday"
+                                Background="{Binding ActiveDayBackground_Monday}" />
+
+                        <Button x:Name="BtnTuesday"
+                                Theme="{StaticResource DayTabButton}"
+                                Content="Tuesday"
+                                Command="{Binding SelectDayCommand}"
+                                CommandParameter="Tuesday"
+                                Background="{Binding ActiveDayBackground_Tuesday}" />
+
+                        <Button x:Name="BtnWednesday"
+                                Theme="{StaticResource DayTabButton}"
+                                Content="Wednesday"
+                                Command="{Binding SelectDayCommand}"
+                                CommandParameter="Wednesday"
+                                Background="{Binding ActiveDayBackground_Wednesday}" />
+
+                        <Button x:Name="BtnThursday"
+                                Theme="{StaticResource DayTabButton}"
+                                Content="Thursday"
+                                Command="{Binding SelectDayCommand}"
+                                CommandParameter="Thursday"
+                                Background="{Binding ActiveDayBackground_Thursday}" />
+
+                        <Button x:Name="BtnFriday"
+                                Theme="{StaticResource DayTabButton}"
+                                Content="Friday"
+                                Command="{Binding SelectDayCommand}"
+                                CommandParameter="Friday"
+                                Background="{Binding ActiveDayBackground_Friday}" />
+
+                        <!-- Horizontal Divider in Sidebar -->
+                        <Border Margin="20,12,20,12"
+                                Height="1"
+                                Background="{StaticResource BorderBrush}" />
+
+                        <!-- Sidebar Heading: Report -->
+                        <TextBlock Text="REPORT"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   LetterSpacing="1.5"
+                                   Foreground="{StaticResource SubtleBrush}"
+                                   Margin="20,0,0,10"
+                                   FontFamily="Inter, Segoe UI, sans-serif" />
+
+                        <Button x:Name="BtnSummary"
+                                Theme="{StaticResource SummaryTabButton}"
+                                Command="{Binding GenerateWeeklyReportCommand}"
+                                Background="{Binding ActiveDayBackground_Summary}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Path Data="M 50,16 L 80,33 L 50,50 L 20,33 Z M 20,33 L 20,67 L 50,84 L 80,67 L 80,33 M 50,50 L 50,84"
+                                      Stroke="#F48C42"
+                                      StrokeThickness="3.5"
+                                      StrokeJoin="Round"
+                                      StrokeLineCap="Round"
+                                      Width="14" Height="14"
+                                      Stretch="Uniform"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Text="weeky-notes Summary"
+                                           FontSize="13.5"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ── Column 1 · Sidebar Divider ───────────────────── -->
+            <Border Grid.Column="1"
+                    Width="1"
+                    Background="{StaticResource BorderBrush}" />
+
+            <!-- ── Column 2 · Document Editor / Summary ──────────── -->
+            <Panel Grid.Column="2">
+
+                <!-- ══ EDITOR VIEW ════════════════════════════════
+                     Visible when IsSummaryVisible = false          -->
+                <Grid RowDefinitions="Auto,*"
+                      Background="{StaticResource AppBackground}"
+                      IsVisible="{Binding !IsSummaryVisible}">
+
+                    <!-- Editor Header bar -->
+                    <Border Grid.Row="0"
+                            Padding="28,20,28,16"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{StaticResource BorderBrush}">
+                        <TextBlock x:Name="DayHeading"
+                                   Text="{Binding SelectedDay}"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   FontFamily="Inter, Segoe UI, sans-serif"
+                                   Foreground="{StaticResource TextBrush}" />
+                    </Border>
+
+                    <!-- Large Borderless text canvas -->
+                    <TextBox Grid.Row="1"
+                             x:Name="NoteEditor"
+                             Text="{Binding CurrentNoteContent}"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             TextWrapping="Wrap"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             FontFamily="Inter, Segoe UI, sans-serif"
+                             FontSize="15"
+                             LineHeight="24"
+                             Foreground="{StaticResource TextBrush}"
+                             Background="{StaticResource AppBackground}"
+                             CaretBrush="{StaticResource AccentBrush}"
+                             SelectionBrush="{StaticResource AccentBrush}"
+                             SelectionForegroundBrush="White"
+                             Padding="28,24"
+                             BorderThickness="0"
+                             VerticalAlignment="Stretch"
+                             HorizontalAlignment="Stretch">
+                        <TextBox.Styles>
+                            <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+                                <Setter Property="Background"      Value="{StaticResource AppBackground}" />
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+                                <Setter Property="Background"      Value="{StaticResource AppBackground}" />
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox /template/ Border#PART_BorderElement">
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox:focus">
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+                </Grid>
+
+                <!-- ══ REPORT VIEW ════════════════════════════════
+                     Visible when IsSummaryVisible = true           -->
+                <Grid RowDefinitions="Auto,*,Auto"
+                      Background="{StaticResource SummaryPanelBrush}"
+                      IsVisible="{Binding IsSummaryVisible}">
+
+                    <!-- Report Header bar -->
+                    <Border Grid.Row="0"
+                            Padding="28,20,28,16"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            Background="{StaticResource AppBackground}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Orientation="Vertical"
+                                        Spacing="3">
+                                <TextBlock Text="weeky-notes Summary"
+                                           FontSize="22"
+                                           FontWeight="SemiBold"
+                                           FontFamily="Inter, Segoe UI, sans-serif"
+                                           Foreground="{StaticResource TextBrush}" />
+                                <TextBlock Text="Read-only · Generated from Monday through Friday notes"
+                                           FontSize="12"
+                                           FontFamily="Inter, Segoe UI, sans-serif"
+                                           Foreground="{StaticResource SubtleBrush}" />
+                            </StackPanel>
+
+                            <!-- Copy to Clipboard Button (Top-Right) -->
+                            <Button Grid.Column="1"
+                                    x:Name="BtnCopyTop"
+                                    Theme="{StaticResource CopyButton}"
+                                    Content="{Binding CopyButtonLabel}"
+                                    Command="{Binding CopyToClipboardCommand}"
+                                    VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Read-only summary canvas -->
+                    <TextBox Grid.Row="1"
+                             x:Name="SummaryEditor"
+                             Text="{Binding WeeklySummaryText}"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             FontFamily="Consolas, Cascadia Code, monospace"
+                             FontSize="14"
+                             LineHeight="22"
+                             Foreground="{StaticResource TextBrush}"
+                             Background="{StaticResource SummaryPanelBrush}"
+                             SelectionBrush="{StaticResource AccentBrush}"
+                             SelectionForegroundBrush="White"
+                             Padding="28,24"
+                             BorderThickness="0"
+                             VerticalAlignment="Stretch"
+                             HorizontalAlignment="Stretch">
+                        <TextBox.Styles>
+                            <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+                                <Setter Property="Background"      Value="{StaticResource SummaryPanelBrush}" />
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+                                <Setter Property="Background"      Value="{StaticResource SummaryPanelBrush}" />
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox /template/ Border#PART_BorderElement">
+                                <Setter Property="BorderBrush"     Value="Transparent" />
+                                <Setter Property="BorderThickness"  Value="0" />
+                            </Style>
+                            <Style Selector="TextBox:focus">
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Style>
+                        </TextBox.Styles>
+                    </TextBox>
+
+                    <!-- Report Footer toolbar -->
+                    <Border Grid.Row="2"
+                            Padding="28,16"
+                            BorderThickness="0,1,0,0"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            Background="{StaticResource AppBackground}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="The summary above is compiled into Markdown format. Select text and copy, or use the button."
+                                       FontSize="12"
+                                       FontFamily="Inter, Segoe UI, sans-serif"
+                                       Foreground="{StaticResource SubtleBrush}"
+                                       VerticalAlignment="Center" />
+
+                            <Button Grid.Column="1"
+                                    x:Name="BtnCopyBottom"
+                                    Theme="{StaticResource CopyButton}"
+                                    Content="{Binding CopyButtonLabel}"
+                                    Command="{Binding CopyToClipboardCommand}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Panel>
+        </Grid>
+
+        <!-- ── Row 2 · Status Bar ────────────────────────────────── -->
+        <Border Grid.Row="2"
+                Background="{StaticResource SidebarBackground}"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{StaticResource BorderBrush}"
+                Padding="16,8">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           x:Name="StatusText"
+                           Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           FontFamily="Inter, Segoe UI, sans-serif"
+                           Foreground="{StaticResource SubtleBrush}"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding SelectedDay}"
+                           FontSize="12"
+                           FontFamily="Inter, Segoe UI, sans-serif"
+                           Foreground="{StaticResource SubtleBrush}"
+                           VerticalAlignment="Center"
+                           Opacity="0.75" />
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
